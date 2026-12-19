@@ -15,7 +15,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 #app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.screen{flex:1;min-height:0;overflow-y:auto;padding:28px 22px 12px;display:none;flex-direction:column;gap:16px;max-width:480px;width:100%;margin:0 auto}
+.screen{flex:1;min-height:0;overflow-y:auto;padding:64px 22px 12px;display:none;flex-direction:column;gap:16px;max-width:480px;width:100%;margin:0 auto}
 .screen.on{display:flex}
 h1{margin:6px 0 0;font-size:34px;letter-spacing:-.03em;font-weight:800}
 h1 span{transition:color .25s}h1 span:first-child{color:var(--c1);color:color-mix(in srgb,var(--c1) 82%,var(--fg))}h1 span:last-child{color:var(--c2);color:color-mix(in srgb,var(--c2) 82%,var(--fg))}
@@ -72,31 +72,43 @@ padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px +
 .sw button:disabled{opacity:.18;cursor:not-allowed;transform:none}
 .foot{margin-top:auto;display:flex;justify-content:center;gap:4px;padding-top:12px}
 .foot button{background:none;color:var(--muted);padding:8px 12px;font-size:14px;font-weight:600}
+#mute{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:4;width:40px;height:40px;padding:0;border-radius:50%;background:var(--card);color:var(--fg);border:1px solid var(--line);font-size:18px}
+#win{overflow:hidden}
+#theme{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:62px;z-index:4;width:40px;height:40px;padding:0;border-radius:50%;background:var(--card);color:var(--fg);border:1px solid var(--line);font-size:18px}
+#lang{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:110px;z-index:4;width:40px;height:40px;padding:0;border-radius:50%;background:var(--card);color:var(--fg);border:1px solid var(--line);font-size:13px;font-weight:800}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:50;display:none;max-width:90%}
+#i-b input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--fg);-webkit-user-select:text;user-select:text}
+.cf{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
 </head>
 <body>
 <div id="app">
   <section id="setup" class="screen on">
     <h1><span>Color</span> <span>Clash</span></h1>
-    <p class="sub">Two players, one screen. Tap your colour faster to take over.</p>
-    <ul class="facts"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>No signup</li><li><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>One device</li><li><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Records stay on your device</li></ul>
-    <div class="prow"><i class="dot d1"></i><input id="n1" maxlength="16" placeholder="Player 1" autocomplete="off" aria-label="Player 1 name"><button type="button" class="cc" data-p="1">Change Color</button></div>
-    <div class="prow"><i class="dot d2"></i><input id="n2" maxlength="16" placeholder="Player 2" autocomplete="off" aria-label="Player 2 name"><button type="button" class="cc" data-p="2">Change Color</button></div>
+    <p class="sub" data-k="sub">Two players, one screen. Tap your colour faster to take over.</p>
+    <ul class="facts"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span data-k="f1">No signup</span></li><li><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span data-k="f2">One device</span></li><li><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span data-k="f3">Records stay on your device</span></li></ul>
+    <div class="prow"><i class="dot d1"></i><input id="n1" maxlength="16" placeholder="Player 1" autocomplete="off" aria-label="Player 1 name"><button type="button" class="cc" data-p="1" data-k="cc">Change Color</button></div>
+    <div class="prow"><i class="dot d2"></i><input id="n2" maxlength="16" placeholder="Player 2" autocomplete="off" aria-label="Player 2 name"><button type="button" class="cc" data-p="2" data-k="cc">Change Color</button></div>
     <p class="err" id="err"></p>
-    <button id="start">Start Game</button>
-    <footer class="foot"><button data-i="help">Help</button><span>·</span><button data-i="privacy">Privacy</button></footer>
+    <button id="start" data-k="start">Start Game</button>
+    <footer class="foot"><button data-i="help" data-k="help">Help</button><span>·</span><button id="share" data-k="share">Share</button><span>·</span><button data-i="privacy" data-k="privacy">Privacy</button></footer>
   </section>
   <section id="history" class="screen">
-    <h1>Win History</h1>
+    <h1 data-k="hist">Win History</h1>
     <div id="board" style="display:flex;flex-direction:column;gap:10px"></div>
-    <button class="alt" id="clear">Clear History</button>
+    <button class="alt" id="clear" data-k="clear">Clear History</button>
   </section>
   <nav id="tabs">
-    <button data-t="setup" class="on">Game</button>
-    <button data-t="history">Win History</button>
+    <button data-t="setup" class="on" data-k="tab1">Game</button>
+    <button data-t="history" data-k="tab2">Win History</button>
   </nav>
 </div>
 
+<button id="mute" aria-label="Sound on or off">🔊</button>
+<button id="theme" aria-label="Switch light or dark mode">🌙</button>
+<button id="lang" aria-label="Language">বাং</button>
+<div id="toast" role="status"></div>
 <div id="game">
   <div class="zone" id="zg"><div class="in"><div class="pn" id="g-name"></div><div class="ct" id="g-ct">0</div><div class="pc" id="g-pc">50%</div></div></div>
   <div class="zone" id="zr"><div class="in"><div class="pn" id="r-name"></div><div class="ct" id="r-ct">0</div><div class="pc" id="r-pc">50%</div></div></div>
@@ -104,20 +116,20 @@ padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px +
 </div>
 
 <div id="win">
-  <div class="lbl">Winner</div>
+  <div class="lbl" data-k="winner">Winner</div>
   <div class="big" id="w-name"></div>
   <div class="st"><div><b id="w-c1">0</b><span id="w-n1"></span></div><div><b id="w-c2">0</b><span id="w-n2"></span></div></div>
-  <button id="again">Play Again</button>
-  <button class="alt" id="back">Change Names</button>
+  <button id="again" data-k="again">Play Again</button>
+  <button class="alt" id="back" data-k="back">Change Names</button>
 </div>
 
 <div id="dlg" class="modal"><div>
-  <h2>Clear all history?</h2><p>This permanently deletes every player’s win record.</p>
-  <button class="danger" id="dy">Clear History</button><button class="alt" id="dn">Cancel</button>
+  <h2 data-k="clrT">Clear all history?</h2><p data-k="clrP">This permanently deletes every player’s win record.</p>
+  <button class="danger" id="dy" data-k="clear">Clear History</button><button class="alt" id="dn" data-k="cancel">Cancel</button>
 </div></div>
 
-<div id="cm" class="modal"><div><h2 id="cm-t">Choose a color</h2><div class="sw" id="cm-grid" role="group" aria-label="Colors"></div><p>Dimmed colors are taken by the other player.</p><button class="alt" id="cm-x">Cancel</button></div></div>
-<div id="info" class="modal"><div><h2 id="i-t"></h2><div id="i-b" style="display:flex;flex-direction:column;gap:10px"></div><button class="alt" id="i-x">Close</button></div></div>
+<div id="cm" class="modal"><div><h2 id="cm-t">Choose a color</h2><div class="sw" id="cm-grid" role="group" aria-label="Colors"></div><p data-k="cmnote">Dimmed colors are taken by the other player.</p><button class="alt" id="cm-x" data-k="cancel">Cancel</button></div></div>
+<div id="info" class="modal"><div><h2 id="i-t"></h2><div id="i-b" style="display:flex;flex-direction:column;gap:10px"></div><button class="alt" id="i-x" data-k="close">Close</button></div></div>
 
 <script>
 (function(){
@@ -126,6 +138,134 @@ const STEP = 2;            // territory % per tap (balance knob)
 const KEY_DATA = "colorclash.v1.records", KEY_NAMES = "colorclash.v1.names", KEY_COLORS = "colorclash.v1.colors";
 const PALETTE = [["Green","#1fa65a"],["Red","#e0414a"],["Blue","#2f6df6"],["Orange","#f0801a"],["Purple","#8b50e0"],["Pink","#e5499b"],["Teal","#0e9ea8"],["Amber","#d99a00"],["Lime","#84b81a"],["Indigo","#6a6ff0"],["Brown","#a8683c"],["Slate","#5b7083"]];
 const $ = id => document.getElementById(id);
+
+/* ---------- language ---------- */
+const KEY_LANG = "colorclash.v1.lang";
+const I18N = {
+  en: {
+    sub: "Two players, one screen. Tap your colour faster to take over.", f1: "No signup", f2: "One device", f3: "Records stay on your device",
+    cc: "Change Color", start: "Start Game", help: "Help", share: "Share", privacy: "Privacy", tab1: "Game", tab2: "Win History", hist: "Win History",
+    clear: "Clear History", clrT: "Clear all history?", clrP: "This permanently deletes every player’s win record.", cancel: "Cancel", close: "Close",
+    cmnote: "Dimmed colors are taken by the other player.", cmT: "Choose a color for ", winner: "Winner", again: "Play Again", back: "Change Names", taps: " taps",
+    err: "Names must be different so wins are tracked separately.", empty: "No matches yet. Play one!", win: " win", wins: " wins", go: "START!", copied: "Link copied",
+    shT: "Share Color Clash", shP: "Copy this link and send it to a friend:", shTxt: "Color Clash: a 2-player tapping game on one phone. Come play!",
+    helpT: "How to play", helpP: ["Each player taps their own colour. Every tap pushes the boundary toward your opponent.", "Both can tap at the same time, so use two thumbs or one each. Fill the whole screen to win.", "Set names and tap Change Color before each match. Wins are counted by name in Win History."],
+    privT: "Privacy", privP: ["Your names, colours and win counts are saved only in this browser’s local storage.", "Nothing is sent anywhere. There are no accounts and no tracking.", "Clear History or clearing your browser data removes the records."]
+  },
+  bn: {
+    sub: "দুজন খেলোয়াড়, একটাই স্ক্রিন। নিজের রঙে দ্রুত ট্যাপ করে জায়গা দখল করো।", f1: "সাইন আপ লাগবে না", f2: "একটাই ডিভাইস", f3: "রেকর্ড থাকে তোমার ডিভাইসেই",
+    cc: "রঙ বদলাও", start: "খেলা শুরু করো", help: "সাহায্য", share: "শেয়ার", privacy: "গোপনীয়তা", tab1: "গেম", tab2: "জয়ের তালিকা", hist: "জয়ের তালিকা",
+    clear: "তালিকা মুছে ফেলো", clrT: "পুরো তালিকা মুছবে?", clrP: "এতে সব খেলোয়াড়ের জয়ের রেকর্ড চিরতরে মুছে যাবে।", cancel: "বাতিল", close: "বন্ধ করো",
+    cmnote: "ঝাপসা রঙগুলো অন্য খেলোয়াড় নিয়ে নিয়েছে।", cmT: "রঙ বেছে নাও: ", winner: "বিজয়ী", again: "আবার খেলো", back: "নাম বদলাও", taps: " ট্যাপ",
+    err: "দুজনের নাম আলাদা হতে হবে, যাতে জয় আলাদাভাবে গোনা যায়।", empty: "এখনো কোনো ম্যাচ হয়নি। একটা খেলে ফেলো!", win: " জয়", wins: " জয়", go: "শুরু!", copied: "লিংক কপি হয়েছে",
+    shT: "Color Clash শেয়ার করো", shP: "এই লিংকটা কপি করে বন্ধুকে পাঠাও:", shTxt: "Color Clash: এক ফোনে দুজনের ট্যাপ করার গেম। এসো খেলি!",
+    helpT: "কীভাবে খেলতে হয়", helpP: ["প্রত্যেক খেলোয়াড় নিজের রঙে ট্যাপ করে। প্রতিটা ট্যাপে সীমানা প্রতিপক্ষের দিকে সরে যায়।", "দুজনেই একসাথে ট্যাপ করতে পারো, দুই বুড়ো আঙুলে বা একজন একজন করে। পুরো স্ক্রিন দখল করলেই জয়।", "প্রতি ম্যাচের আগে নাম ঠিক করো আর “রঙ বদলাও” চাপো। জয় নাম ধরে জয়ের তালিকায় গোনা হয়।"],
+    privT: "গোপনীয়তা", privP: ["তোমার নাম, রঙ আর জয়ের সংখ্যা শুধু এই ব্রাউজারের লোকাল স্টোরেজে জমা থাকে।", "কিছুই কোথাও পাঠানো হয় না। কোনো অ্যাকাউন্ট নেই, কোনো ট্র্যাকিং নেই।", "“তালিকা মুছে ফেলো” চাপলে বা ব্রাউজারের ডেটা মুছলে রেকর্ড চলে যায়।"]
+  }
+};
+let lang = "en";
+try{ const l = localStorage.getItem(KEY_LANG); if(l === "bn" || l === "en") lang = l; }catch(e){}
+const t = k => I18N[lang][k];
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-k]").forEach(el => { el.textContent = t(el.dataset.k); });
+  $("lang").textContent = lang === "en" ? "বাং" : "EN";
+  $("lang").setAttribute("aria-label", lang === "en" ? "বাংলায় দেখো" : "Switch to English");
+  $("err").textContent = "";
+  renderBoard();
+}
+$("lang").onclick = () => {
+  lang = lang === "en" ? "bn" : "en";
+  try{ localStorage.setItem(KEY_LANG, lang); }catch(e){}
+  applyLang();
+};
+
+/* ---------- sound ---------- */
+const KEY_SOUND = "colorclash.v1.sound";
+let soundOn = (() => { try{ return localStorage.getItem(KEY_SOUND) !== "off"; }catch(e){ return true; } })();
+let actx = null;
+function audio(){
+  if(!actx){ try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } }
+  if(actx.state === "suspended") actx.resume();
+  return actx;
+}
+function beep(freq, dur, type, vol, delay){
+  if(!soundOn) return;
+  const c = audio(); if(!c) return;
+  const t = c.currentTime + (delay || 0);
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(vol || .08, t);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + dur + .02);
+}
+function speak(word){
+  if(!soundOn) return;
+  try{
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = "en-US"; u.rate = 1; u.pitch = 1.1; u.volume = 1;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){ beep(784, .25, "sine", .1); }   // fallback if speech isn't supported
+}
+function confetti(hex){
+  const w = $("win"), cols = ["#ffffff", hex, "#ffd34d"];
+  for(let i = 0; i < 46; i++){
+    const p = document.createElement("i"); p.className = "cf";
+    p.style.left = Math.random()*100 + "%";
+    p.style.background = cols[i % cols.length];
+    p.style.animationDuration = (1.6 + Math.random()*1.6) + "s";
+    p.style.animationDelay = (Math.random()*.5) + "s";
+    w.appendChild(p);
+    setTimeout(() => p.remove(), 3800);
+  }
+}
+/* ---------- theme ---------- */
+const KEY_THEME = "colorclash.v1.theme";
+const themeBtn = $("theme"), mq = window.matchMedia("(prefers-color-scheme: dark)");
+function currentTheme(){ return document.documentElement.dataset.theme || (mq.matches ? "dark" : "light"); }
+function themeIcon(){
+  const dark = currentTheme() === "dark";
+  themeBtn.textContent = dark ? "\u2600\ufe0f" : "\ud83c\udf19";
+  themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+}
+try{
+  const saved = localStorage.getItem(KEY_THEME);
+  if(saved === "light" || saved === "dark"){ document.documentElement.dataset.theme = saved; document.documentElement.style.colorScheme = saved; }
+}catch(e){}
+themeIcon();
+if(mq.addEventListener) mq.addEventListener("change", themeIcon);
+themeBtn.onclick = () => {
+  const t = currentTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = t; document.documentElement.style.colorScheme = t;
+  try{ localStorage.setItem(KEY_THEME, t); }catch(e){}
+  themeIcon();
+};
+
+/* ---------- share ---------- */
+let toastT;
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(() => { t.style.display = "none"; }, 2200); }
+async function shareGame(){
+  const url = location.href.split("#")[0];
+  const data = { title: "Color Clash", text: t("shTxt"), url };
+  try{ if(navigator.share){ await navigator.share(data); return; } }catch(e){ if(e && e.name === "AbortError") return; }
+  try{ await navigator.clipboard.writeText(url); toast(t("copied")); return; }catch(e){}
+  $("i-t").textContent = t("shT");
+  const box = $("i-b"); box.textContent = "";
+  const p = document.createElement("p"); p.textContent = t("shP");
+  const inp = document.createElement("input"); inp.readOnly = true; inp.value = url; inp.onfocus = () => inp.select();
+  box.append(p, inp); $("info").classList.add("on");
+}
+$("share").onclick = shareGame;
+
+const muteBtn = $("mute");
+muteBtn.textContent = soundOn ? "🔊" : "🔇";
+muteBtn.onclick = () => {
+  soundOn = !soundOn;
+  muteBtn.textContent = soundOn ? "🔊" : "🔇";
+  try{ localStorage.setItem(KEY_SOUND, soundOn ? "on" : "off"); }catch(e){}
+  if(soundOn) beep(660, .08);
+};
 
 /* ---------- storage ---------- */
 const store = {
@@ -164,14 +304,14 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => showTab
 function renderBoard(){
   const box = $("board"); box.textContent = "";
   const list = loadRecords().players.slice().sort((a,b) => b.wins - a.wins || a.name.localeCompare(b.name));
-  if(!list.length){ const e = document.createElement("div"); e.className = "empty"; e.textContent = "No matches yet. Play one!"; box.appendChild(e); return; }
+  if(!list.length){ const e = document.createElement("div"); e.className = "empty"; e.textContent = t("empty"); box.appendChild(e); return; }
   let rank = 0, prev = null;
   list.forEach((p, i) => {
     if(p.wins !== prev){ rank = i + 1; prev = p.wins; } // ties share a rank
     const r = document.createElement("div"); r.className = "row";
     const a = document.createElement("div"); a.className = "rank"; a.textContent = rank;
     const b = document.createElement("div"); b.className = "nm"; b.textContent = p.name;
-    const c = document.createElement("div"); c.className = "w"; c.textContent = p.wins + (p.wins === 1 ? " win" : " wins");
+    const c = document.createElement("div"); c.className = "w"; c.textContent = p.wins + (p.wins === 1 ? t("win") : t("wins"));
     r.append(a, b, c); box.appendChild(r);
   });
 }
@@ -195,17 +335,18 @@ function begin(){
   $("win").classList.remove("on"); $("game").classList.add("on"); $("app").style.visibility = "hidden";
   paint();
   const cd = $("cd"); cd.style.display = "flex";
-  let n = 3; cd.textContent = n;
+  let n = 3; cd.textContent = n; beep(440, .14, "sine", .1);
   const tick = () => {
     n--;
-    if(n > 0){ cd.textContent = n; S.timer = setTimeout(tick, 700); }
-    else if(n === 0){ cd.textContent = "GO!"; S.phase = "playing"; S.timer = setTimeout(tick, 450); }
+    if(n > 0){ cd.textContent = n; beep(440, .14, "sine", .1); S.timer = setTimeout(tick, 700); }
+    else if(n === 0){ cd.textContent = t("go"); S.phase = "playing"; speak("Start"); beep(880, .35, "triangle", .1); S.timer = setTimeout(tick, 650); }
     else cd.style.display = "none";
   };
   S.timer = setTimeout(tick, 700);
 }
 function tap(side, el){
   if(S.phase !== "playing") return;
+  beep(side === 1 ? 560 : 420, .05, "triangle", .07);
   if(side === 1){ S.c1++; S.g = Math.min(100, S.g + STEP); } else { S.c2++; S.g = Math.max(0, S.g - STEP); }
   paint();
   el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse");
@@ -215,11 +356,12 @@ function finish(w){
   if(S.phase !== "playing") return;          // guard: only one finish per match
   S.phase = "over";
   const name = w === 1 ? S.n1 : S.n2;
+  beep(523, .14, "sine", .1, 0); beep(659, .14, "sine", .1, .14); beep(784, .3, "sine", .1, .28);
   if(!S.recorded){ S.recorded = true; addWin(name); }
   const win = $("win");
-  const wc = w === 1 ? colors.c1 : colors.c2; win.style.setProperty("--wc", wc); win.style.setProperty("--wt", textOn(wc));
+  const wc = w === 1 ? colors.c1 : colors.c2; win.style.setProperty("--wc", wc); win.style.setProperty("--wt", textOn(wc)); confetti(wc);
   $("w-name").textContent = name;
-  $("w-n1").textContent = S.n1 + " taps"; $("w-n2").textContent = S.n2 + " taps";
+  $("w-n1").textContent = S.n1 + t("taps"); $("w-n2").textContent = S.n2 + t("taps");
   $("w-c1").textContent = S.c1; $("w-c2").textContent = S.c2;
   if(navigator.vibrate) try{ navigator.vibrate([60,40,60]); }catch(e){}
   setTimeout(() => win.classList.add("on"), 150);
@@ -256,7 +398,7 @@ PALETTE.forEach(([name, hex]) => {
 });
 document.querySelectorAll(".cc").forEach(b => b.onclick = () => {
   picking = +b.dataset.p;
-  $("cm-t").textContent = "Choose a color for " + ($("n"+picking).value.trim() || "Player " + picking);
+  $("cm-t").textContent = t("cmT") + ($("n"+picking).value.trim() || "Player " + picking);
   applyColors(false);
   $("cm").classList.add("on");
 });
@@ -281,20 +423,22 @@ const INFO = {
   privacy: ["Privacy", ["Your names, colours and win counts are saved only in this browser’s local storage.", "Nothing is sent anywhere. There are no accounts and no tracking.", "Clear History or clearing your browser data removes the records."]]
 };
 document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
-  const [t, ps] = INFO[b.dataset.i]; $("i-t").textContent = t; const box = $("i-b"); box.textContent = "";
+  const d = I18N[lang]; const [t, ps] = b.dataset.i === "help" ? [d.helpT, d.helpP] : [d.privT, d.privP]; $("i-t").textContent = t; const box = $("i-b"); box.textContent = "";
   ps.forEach(s => { const p = document.createElement("p"); p.textContent = s; box.appendChild(p); });
   $("info").classList.add("on");
 });
 $("i-x").onclick = () => $("info").classList.remove("on");
 $("info").addEventListener("pointerdown", e => { if(e.target === $("info")) $("info").classList.remove("on"); });
 $("start").onclick = () => {
+  audio();
   const a = $("n1").value.trim() || "Player 1", b = $("n2").value.trim() || "Player 2";
-  if(keyOf(a) === keyOf(b)){ $("err").textContent = "Names must be different so wins are tracked separately."; return; }
+  if(keyOf(a) === keyOf(b)){ $("err").textContent = t("err"); return; }
   $("err").textContent = "";
   store.write(KEY_NAMES, { p1: $("n1").value.trim(), p2: $("n2").value.trim() });
   S.n1 = a; S.n2 = b; begin();
 };
-$("again").onclick = begin;
+$("again").onclick = () => { audio(); begin(); };
+applyLang();
 $("back").onclick = () => {
   clearTimeout(S.timer); S.phase = "idle";
   $("win").classList.remove("on"); $("game").classList.remove("on"); $("app").style.visibility = "";
